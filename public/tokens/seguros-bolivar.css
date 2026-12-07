@@ -1,0 +1,41 @@
+/*
+ * TOKENS · Seguros Bolívar
+ * No se entregó Figma: valores tomados de las landings existentes de la marca. Para ajustarlos, cambiar los valores, NO los nombres.
+ * Todas las marcas deben definir exactamente las mismas variables.
+ */
+:root {
+  /* Color */
+  --color-primario: #016d38;
+  --color-primario-hover: #01552b;
+  --color-sobre-primario: #ffffff;
+  --color-acento: #ffdc5d;
+  --color-fondo: #f4f7f5;
+  --color-superficie: #ffffff;
+  --color-texto: #1d2b24;
+  --color-texto-suave: #686868;
+  --color-borde: #c9d3ce;
+  --color-foco: #016d38;
+  --color-error: #c62828;
+  --color-error-fondo: #fdecea;
+  --color-exito: #1b7f4b;
+  --color-exito-fondo: #e6f4ec;
+
+  /* Tipografía */
+  --fuente-base: "Roboto Condensed", Roboto, Arial, sans-serif;
+  --fuente-titulos: "Roboto Condensed", Roboto, Arial, sans-serif;
+  --tamano-texto: 1rem;
+  --tamano-etiqueta: 0.875rem;
+  --tamano-titulo: 1.75rem;
+  --peso-titulo: 700;
+
+  /* Forma y espacio */
+  --radio-control: 8px;
+  --radio-tarjeta: 16px;
+  --radio-boton: 999px;
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 16px;
+  --espacio-4: 24px;
+  --espacio-5: 32px;
+  --sombra-tarjeta: 0 8px 24px rgba(0, 64, 38, 0.10);
+}

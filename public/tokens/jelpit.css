@@ -1,0 +1,41 @@
+/*
+ * TOKENS · Jelpit
+ * No se entregó Figma: valores tomados de las landings existentes de la marca. Para ajustarlos, cambiar los valores, NO los nombres.
+ * Todas las marcas deben definir exactamente las mismas variables.
+ */
+:root {
+  /* Color */
+  --color-primario: #2c0459;
+  --color-primario-hover: #43107d;
+  --color-sobre-primario: #ffffff;
+  --color-acento: #ff6b4a;
+  --color-fondo: #f6f4fd;
+  --color-superficie: #ffffff;
+  --color-texto: #1f1640;
+  --color-texto-suave: #625b7d;
+  --color-borde: #d4cfe8;
+  --color-foco: #6b3fb3;
+  --color-error: #c4234b;
+  --color-error-fondo: #fdebef;
+  --color-exito: #12805c;
+  --color-exito-fondo: #e4f5ee;
+
+  /* Tipografía */
+  --fuente-base: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --fuente-titulos: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  --tamano-texto: 1rem;
+  --tamano-etiqueta: 0.875rem;
+  --tamano-titulo: 1.875rem;
+  --peso-titulo: 800;
+
+  /* Forma y espacio */
+  --radio-control: 12px;
+  --radio-tarjeta: 24px;
+  --radio-boton: 12px;
+  --espacio-1: 4px;
+  --espacio-2: 8px;
+  --espacio-3: 16px;
+  --espacio-4: 24px;
+  --espacio-5: 32px;
+  --sombra-tarjeta: 0 10px 30px rgba(45, 20, 120, 0.12);
+}

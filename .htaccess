@@ -1,0 +1,2 @@
+# Si el proyecto se sirve con XAMPP, solo la carpeta public/ es accesible.
+Require all denied
