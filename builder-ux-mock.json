@@ -1,0 +1,508 @@
+{
+  "uuid": "745d6767-cb82-4b66-ab1d-50263c4ef9a7",
+  "lastMigration": 33,
+  "name": "Builder UX - Prueba Ingeniero de Diseño",
+  "endpointPrefix": "",
+  "latency": 0,
+  "port": 3001,
+  "hostname": "",
+  "folders": [],
+  "routes": [
+    {
+      "uuid": "0b9a0e86-d9e1-4420-a19f-a17f17fe8261",
+      "type": "http",
+      "documentation": "Autenticación (OAuth client_credentials)",
+      "method": "post",
+      "endpoint": "v2/token",
+      "responses": [
+        {
+          "uuid": "7e775890-8f24-46dc-905a-a1b4c8c7ef18",
+          "body": "{\n  \"access_token\": \"{{faker 'string.alphanumeric' 40}}\",\n  \"token_type\": \"Bearer\",\n  \"expires_in\": 1200,\n  \"scope\": \"data_extensions_write\",\n  \"rest_instance_url\": \"http://localhost:3001/\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Token emitido",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "client_id",
+              "operator": "equals",
+              "value": "builderux-candidato",
+              "invert": false
+            },
+            {
+              "target": "body",
+              "modifier": "client_secret",
+              "operator": "equals",
+              "value": "prueba-tecnica-2026",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "AND",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "ec49a760-6b76-4f3f-b6b7-8598b10b82e5",
+          "body": "{\n  \"error\": \"invalid_client\",\n  \"error_description\": \"Client authentication failed.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Credenciales inválidas",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "cfc19712-fd71-4270-8cc8-9d791308f26c",
+      "type": "http",
+      "documentation": "Guardar filas en la Data Extension LEADS_HOGAR",
+      "method": "post",
+      "endpoint": "hub/v1/dataevents/key\\:LEADS_HOGAR/rowset",
+      "responses": [
+        {
+          "uuid": "4759188a-6731-4b46-8fb7-86eebb22dfef",
+          "body": "{\n  \"errorcode\": 0,\n  \"message\": \"Not Authorized\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Sin token",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "operator": "regex",
+              "value": "^Bearer .+",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "cafcb714-8eb5-494c-8d8c-2870e98699ab",
+          "body": "{\n  \"errorcode\": 0,\n  \"message\": \"Token expired. Request a new access token.\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Token vencido (cada 5 llamadas)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "request_number",
+              "modifier": "",
+              "operator": "regex",
+              "value": "^[0-9]*[05]$",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "7062f342-0249-4926-b7e3-495865ac22d6",
+          "body": "{\n  \"message\": \"Unable to save rows for data extension ID LEADS_HOGAR\",\n  \"errorcode\": 10006,\n  \"documentation\": \"\",\n  \"additionalErrors\": [\n    {\n      \"message\": \"The value for a required field is missing or empty.\",\n      \"errorcode\": 10000\n    }\n  ]\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Falta llave o dato obligatorio",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "$[0].keys",
+              "operator": "null",
+              "value": "",
+              "invert": false
+            },
+            {
+              "target": "body",
+              "modifier": "$[0].values.AutorizacionDatos",
+              "operator": "null",
+              "value": "",
+              "invert": false
+            },
+            {
+              "target": "body",
+              "modifier": "$[0].values.Correo",
+              "operator": "null",
+              "value": "",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "545b6828-a14d-4fa6-94c1-21c1d118bba3",
+          "body": "{\n  \"message\": \"Service Unavailable. Please retry later.\",\n  \"errorcode\": 503\n}",
+          "latency": 0,
+          "statusCode": 503,
+          "label": "Falla intermitente del servicio",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "request_number",
+              "modifier": "",
+              "operator": "regex",
+              "value": "^[0-9]*7$",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "15f7f1d4-7f36-47cb-a56b-29e37c634564",
+          "body": "{\n  \"requestId\": \"{{faker 'string.uuid'}}\",\n  \"rowsAffected\": 1,\n  \"message\": \"Row saved (upsert) in LEADS_HOGAR\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Fila guardada",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "d68ab86c-d70a-458e-aa22-133c51166899",
+      "type": "http",
+      "documentation": "Crear enlace de pago en la pasarela",
+      "method": "post",
+      "endpoint": "payment-links",
+      "responses": [
+        {
+          "uuid": "0318d310-eb3c-41f0-8581-aa7ac6402a8a",
+          "body": "{\n  \"error\": \"unauthorized\"\n}",
+          "latency": 0,
+          "statusCode": 401,
+          "label": "Sin token",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "header",
+              "modifier": "Authorization",
+              "operator": "regex",
+              "value": "^Bearer .+",
+              "invert": true
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "d295d7df-963d-4b52-8b12-64f4df300468",
+          "body": "{\n  \"error\": \"invalid_request\",\n  \"message\": \"amount, currency y reference son obligatorios\"\n}",
+          "latency": 0,
+          "statusCode": 400,
+          "label": "Datos incompletos",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "body",
+              "modifier": "amount",
+              "operator": "null",
+              "value": "",
+              "invert": false
+            },
+            {
+              "target": "body",
+              "modifier": "reference",
+              "operator": "null",
+              "value": "",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "c72adda1-4668-4674-a76c-f23c548290c2",
+          "body": "{\n  \"status\": \"REJECTED\",\n  \"message\": \"La pasarela rechazó la solicitud de pago.\"\n}",
+          "latency": 0,
+          "statusCode": 422,
+          "label": "Transacción rechazada (cada 4 llamadas)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "request_number",
+              "modifier": "",
+              "operator": "regex",
+              "value": "^[0-9]*[48]$",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "9dfdf1e4-f63d-4859-9ab7-0da0f84f9d76",
+          "body": "{\n  \"status\": \"CREATED\",\n  \"payment_url\": \"http://localhost:3001/checkout/{{faker 'string.alphanumeric' 12}}\",\n  \"reference\": \"{{body 'reference'}}\",\n  \"expires_in\": 900\n}",
+          "latency": 8000,
+          "statusCode": 200,
+          "label": "Demora de 8 s (cada 3 llamadas)",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [
+            {
+              "target": "request_number",
+              "modifier": "",
+              "operator": "regex",
+              "value": "^([0-9]*[369])$",
+              "invert": false
+            }
+          ],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": false,
+          "crudKey": "id",
+          "callbacks": []
+        },
+        {
+          "uuid": "dcbba813-d3c5-4437-84de-dcf4f3cf0058",
+          "body": "{\n  \"status\": \"CREATED\",\n  \"payment_url\": \"http://localhost:3001/checkout/{{faker 'string.alphanumeric' 12}}\",\n  \"reference\": \"{{body 'reference'}}\",\n  \"expires_in\": 900\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Enlace creado",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    },
+    {
+      "uuid": "79e3597a-9aeb-463d-9e38-651038b211ba",
+      "type": "http",
+      "documentation": "Página de pago simulada",
+      "method": "get",
+      "endpoint": "checkout/:id",
+      "responses": [
+        {
+          "uuid": "fe11b9cb-85fb-4010-b07d-7262026ea213",
+          "body": "{\n  \"message\": \"Checkout simulado: aquí terminaría el pago.\",\n  \"id\": \"{{urlParam 'id'}}\"\n}",
+          "latency": 0,
+          "statusCode": 200,
+          "label": "Checkout",
+          "headers": [
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            }
+          ],
+          "bodyType": "INLINE",
+          "filePath": "",
+          "databucketID": "",
+          "sendFileAsBody": false,
+          "rules": [],
+          "rulesOperator": "OR",
+          "disableTemplating": false,
+          "fallbackTo404": false,
+          "default": true,
+          "crudKey": "id",
+          "callbacks": []
+        }
+      ],
+      "responseMode": null,
+      "streamingMode": null,
+      "streamingInterval": 0
+    }
+  ],
+  "rootChildren": [
+    {
+      "type": "route",
+      "uuid": "0b9a0e86-d9e1-4420-a19f-a17f17fe8261"
+    },
+    {
+      "type": "route",
+      "uuid": "cfc19712-fd71-4270-8cc8-9d791308f26c"
+    },
+    {
+      "type": "route",
+      "uuid": "d68ab86c-d70a-458e-aa22-133c51166899"
+    },
+    {
+      "type": "route",
+      "uuid": "79e3597a-9aeb-463d-9e38-651038b211ba"
+    }
+  ],
+  "proxyMode": false,
+  "proxyHost": "",
+  "proxyRemovePrefix": false,
+  "tlsOptions": {
+    "enabled": false,
+    "type": "CERT",
+    "pfxPath": "",
+    "certPath": "",
+    "keyPath": "",
+    "caPath": "",
+    "passphrase": ""
+  },
+  "cors": true,
+  "headers": [],
+  "proxyReqHeaders": [],
+  "proxyResHeaders": [],
+  "data": [],
+  "callbacks": []
+}
